@@ -376,8 +376,8 @@ i, em {
 .segmented-control {
   position: relative;
   display: inline-grid;
-  grid-template-columns: repeat(3, minmax(5.5rem, 1fr));
-  padding: 3px;
+  grid-template-columns: repeat(3, minmax(6.5rem, 1fr));
+  padding: 4px;
   border-radius: 999px;
   background-color: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -396,8 +396,8 @@ i, em {
 
 .segmented-indicator {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
+  top: 4px;
+  bottom: 4px;
   left: 0;
   border-radius: 999px;
   background-color: var(--thumb-bg);
@@ -414,12 +414,12 @@ i, em {
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 0.9375rem;
+  font-size: 1.1875rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.016em;
   color: var(--ink-secondary);
-  padding: 0.44rem 1.05rem;
-  min-height: 2.15rem;
+  padding: 0.46rem 1.2rem;
+  min-height: 2.45rem;
   border-radius: 999px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -480,11 +480,13 @@ i, em {
 }
 
 .section-heading {
-  font-size: 1.1875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
-  margin: 0 0 1rem;
+  letter-spacing: 0.005em;
+  color: var(--ink-secondary);
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--separator);
+  margin: 0 0 0.85rem;
 }
 
 /* ==========================================================================
@@ -514,7 +516,7 @@ i, em {
   font-size: 0.9375rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-tertiary);
+  color: var(--ink-secondary);
 }
 
 .year-items {
@@ -719,27 +721,23 @@ i, em {
 .pub-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  row-gap: 0.2rem;
+  font-size: 0.9375rem;
 }
 
 .pub-links a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.28rem 0.7rem;
-  min-height: 1.85rem;
-  border-radius: 7px;
-  font-size: 0.84375rem;
-  font-weight: 500;
   color: var(--accent);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  font-weight: 500;
 }
 
-.pub-links a:hover {
-  background-color: var(--bg-surface-hover);
-  border-color: var(--border-strong);
+.pub-links a:not(:last-child)::after {
+  content: "\00B7";
+  display: inline-block;
+  margin: 0 0.55rem;
+  color: var(--ink-tertiary);
   text-decoration: none;
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -768,7 +766,7 @@ i, em {
 .misc-label {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--ink-tertiary);
+  color: var(--ink-secondary);
 }
 
 .misc-list {
@@ -794,7 +792,7 @@ i, em {
 }
 
 .review-list dt {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink-secondary);
 }
@@ -895,7 +893,7 @@ i, em {
   .segment {
     padding: 0.55rem 0.5rem;
     min-height: 2.75rem;
-    font-size: 0.9375rem;
+    font-size: 1.0625rem;
   }
 
   .timeline-year {
