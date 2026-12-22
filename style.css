@@ -1,482 +1,934 @@
-/* CSS Reset: http://meyerweb.com/eric/tools/css/reset */
+/* ==========================================================================
+   Design Tokens — Grounded in Zuckerman Institute cerulean & Apple HIG
+   Light + automatic Dark Mode, all foreground/background pairs WCAG AA+
+   ========================================================================== */
 
-html, body, div, span, applet, object, iframe,
-h1, h2, h3, h4, h5, h6, p, blockquote, pre,
-a, abbr, acronym, address, big, cite, code,
-del, dfn, em, img, ins, kbd, q, s, samp,
-small, strike, strong, sub, sup, tt, var,
-b, u, i, center,
-dl, dt, dd, ol, ul, li,
-fieldset, form, label, legend,
-table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed, 
-figure, figcaption, footer, header, hgroup, 
-menu, nav, output, ruby, section, summary,
-time, mark, audio, video {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 100%;
-  font: inherit;
-  vertical-align: baseline;
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Light appearance */
+  --bg-canvas: #fbfbfd;
+  --bg-surface: #f2f4f8;
+  --bg-surface-hover: #e9edf4;
+  --bg-elevated: #ffffff;
+  --media-bg: #ffffff;
+
+  --ink-primary: #1d1d1f;     /* 16.28:1 on canvas */
+  --ink-secondary: #515863;   /* 6.94:1 on canvas, 6.52:1 on surface */
+  --ink-tertiary: #636b76;    /* 5.22:1 on canvas, 4.90:1 on surface */
+
+  --accent: #0e5a94;          /* 6.99:1 on canvas, 6.56:1 on surface */
+  --accent-hover: #0a4674;
+  --accent-tint: rgba(14, 90, 148, 0.10);
+
+  --border: rgba(29, 29, 31, 0.10);
+  --border-strong: rgba(29, 29, 31, 0.16);
+  --separator: rgba(29, 29, 31, 0.08);
+
+  /* Functional layer (borderless translucent Liquid Glass tab bar) */
+  --glass-bg: rgba(251, 251, 253, 0.36);
+  --glass-border: transparent;
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 20px rgba(15, 23, 42, 0.04);
+  --thumb-bg: rgba(29, 29, 31, 0.065);
+  --thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+  --focus-ring: 0 0 0 3px rgba(14, 90, 148, 0.35);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Banner controls — adjust height and vertical focal point here */
+  --banner-height: clamp(100px, 22vw, 120px);
+  --banner-position: center 36%;
 }
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure, 
-footer, header, hgroup, menu, nav, section {
-  display: block;
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #111317;
+    --bg-surface: #1c2026;
+    --bg-surface-hover: #252b34;
+    --bg-elevated: #262c36;
+    --media-bg: #ebedf2;
+
+    --ink-primary: #f5f5f7;   /* 17.08:1 on canvas */
+    --ink-secondary: #a5aebc; /* 8.31:1 on canvas, 7.31:1 on surface */
+    --ink-tertiary: #8e98a8;  /* 6.38:1 on canvas, 5.61:1 on surface */
+
+    --accent: #5eb3f6;        /* 8.19:1 on canvas, 7.21:1 on surface */
+    --accent-hover: #8ac9fa;
+    --accent-tint: rgba(94, 179, 246, 0.16);
+
+    --border: rgba(245, 245, 247, 0.12);
+    --border-strong: rgba(245, 245, 247, 0.20);
+    --separator: rgba(245, 245, 247, 0.10);
+
+    --glass-bg: rgba(17, 19, 23, 0.38);
+    --glass-border: transparent;
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.28);
+    --thumb-bg: rgba(255, 255, 255, 0.13);
+    --thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+    --focus-ring: 0 0 0 3px rgba(94, 179, 246, 0.45);
+  }
 }
-body {
-  line-height: 1;
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: rgba(29, 29, 31, 0.28);
+    --separator: rgba(29, 29, 31, 0.22);
+    --glass-bg: #f2f4f8;
+    --glass-border: rgba(29, 29, 31, 0.30);
+    --thumb-bg: #ffffff;
+  }
 }
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --border: rgba(245, 245, 247, 0.32);
+    --separator: rgba(245, 245, 247, 0.24);
+    --glass-bg: #1c2026;
+    --glass-border: rgba(245, 245, 247, 0.32);
+    --thumb-bg: #2e3540;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg: var(--bg-canvas);
+    --glass-border: var(--border);
+  }
+}
+
+/* ==========================================================================
+   Base Reset & Typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
-  text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-}
-ol, ul {
-  list-style: none;
-}
-blockquote, q {
-  quotes: none;
-}
-blockquote:before, blockquote:after,
-q:before, q:after {
-  content: '';
-  content: none;
-}
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
+  text-size-adjust: 100%;
+  background-color: var(--bg-canvas);
 }
 
-/**************************************************/
-
-#body{
-  font-family: 'Asap', roboto, sans-serif;
-  font-size: 1em;
-  line-height: 1.5em;
-  color: #150c21;
-  /* background-image: url('images/zuckerman.webp');
-  background-size: cover;
-  background-position: top center;
-  background-repeat: no-repeat;
-  background-attachment: fixed; */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-#main {
-  width: 54em;
-  margin: 0px auto;
-  position: relative;
-  min-height: 100vh;
-  /* background-color: rgba(255, 255, 255, 0.95); */
-}
-
-#top-banner {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto 30px auto;
-    overflow: hidden;
-    border-radius: 15px;
-}
-
-#top-banner img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-#banner {
-    width: 100%;
-    max-height: 120px;
-    overflow: hidden;
-    margin: 0;
-    margin-bottom: -5%;
-    padding: 0;
-    display: flex; /* Add this */
-    align-items: center; /* Add this - centers vertically */
-    justify-content: center; /* Add this - centers horizontally */
-}
-
-#banner img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    object-position: center; /* Add this - ensures image centers when cropped */
-    display: block;
-}
-
-/* Make banner responsive */
-@media screen and (max-width: 600px) {
-    #banner {
-        max-height: 150px;
-    }
+h1, h2, h3, p, ul, ol, dl, dt, dd, figure {
+  margin: 0;
 }
 
 a {
+  color: var(--accent);
   text-decoration: none;
-  color: rgb(20, 110, 190);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 a:hover {
-  text-decoration: none;
-  border-bottom: 1px solid rgb(20, 110, 190);
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
-i {
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+b, strong {
+  font-weight: 600;
+}
+
+i, em {
   font-style: italic;
 }
 
-b {
-  font-weight: 700;
-}
+/* ==========================================================================
+   Banner
+   ========================================================================== */
 
-h1 {
-  font-size: 2.4em;
-  line-height: 2.4em;
-  font-weight: 500;
-}
-
-/**************************************************/
-/* Profile image and description. */
-
-#intro {
-  padding-top: 6em;
-  display: flex;
-}
-
-#intro-text {
-  width: 40em;
-  float: left;
-}
-
-#intro-image {
-  margin: 9em 0 0 2em;
-  width: 12em;
-  height: 12em;
-  float: left;
+#banner {
+  position: relative;
+  width: 100%;
+  height: var(--banner-height);
   overflow: hidden;
-  border-radius: 1em;
+  background-color: var(--bg-surface);
 }
 
-#intro-image img {
-  width: 12em;
-}
-
-/**************************************************/
-/* Section buttons. */
-
-#menu {
-  display: flex;
-}
-
-.menu-item {
-  float: left;
-  margin-right: 2em;
-}
-
-h2 {
-  font-size: 1.6em;
-  line-height: 2.4em;
-  margin-top: 0.5em;
-  color: #a0a8b0;
-}
-
-.selected h2 {
-  color: #150c21;
-}
-
-.button {
-  display: inline-block;
-  cursor: pointer;
-  border: none;
-  background: none;
-  color: #a0a8b0;
-  font-size: 1.6em;
-  line-height: 2.4em;
-  margin-top: 0.5em;
-  margin-right: 1em;
-  float: left;
-  padding: 0;
-}
-
-.button:hover {
-  color: #150c21;
-}
-
-.button:active,
-.button.is-checked {
-  color: #150c21;
-}
-
-.button-group:after {
-  content: '';
-  display: block;
-  clear: both;
-}
-
-/**************************************************/
-/* Isotope grid list of items. */
-
-.grid {
-  padding-bottom: 6em;
-}
-
-.grid:not(.isotope-ready) .publication,
-.grid:not(.isotope-ready) .misc {
-  display: none;
-}
-
-/* clear fix */
-.grid:after {
-  content: '';
-  display: block;
-  clear: both;
-}
-
-.description {
-  margin-bottom: 1em;
-  padding-bottom: 0.5em;
-}
-
-.list-item {
-  width: 100%;
-  line-height: 1em;
-  margin-top: 1em;
-}
-
-.list-item p.date {
-  display: inline-block;
-  width: 3em;
-  color: #a0a8b0;
-}
-
-/* .list-item.publication {
-  margin-top: 0em;     /* was 1em from .list-item */
-  margin-bottom: 1em;  /* was 0.5em from .publication */
-} */
-
-/**************************************************/
-/* Gallery of 3 preview videos. */
-
-.previews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  grid-auto-rows: minmax(100px, auto);
-  height: 12.5em;
-}
-
-.previews video {
-  border-radius: 5px;
-}
-
-.previews a:hover {
-  border: none;
-}
-
-.preview1 {
-  grid-column: 1;
-  width: 100%;
-}
-.preview2 {
-  grid-column: 2;
-  width: 100%;
-}
-.preview3 {
-  grid-column: 3;
-  width: 100%;
-}
-
-/**************************************************/
-/* Buttons for showing more or less highlights. */
-
-.toggle-button {
-  margin-top: 1em;
-}
-
-.toggle-button a {
-  color: #a0a8b0;
-}
-
-.toggle-button a:hover {
-  color: rgb(20, 110, 190);
-}
-
-/**************************************************/
-/* Publication details (thumbnail media, title, and description). */
-
-.thumbnail {
-/*  width: 21%;*/
-  width: 18%;
-  float: left;
-  margin-right: 2%;
-}
-
-.thumbnail:hover {
-  border-bottom: none;
-}
-
-.thumbnail img {
-  margin-top: 0.4em;
-  border-radius: 5px;
+#banner img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: var(--banner-position);
+  display: block;
 }
 
-.thumbnail video {
-  margin-top: 0.4em;
-  border-radius: 5px;
-  width: 100%;
-  height: 100%;
-}
-
-h3 {
-  font-size: 1em;
-  line-height: 1.5em;
-}
-
-h3 a {
-  color: #150c21;
-}
-
-h3 a:hover {
-  color: rgb(20, 110, 190);
-}
-
-.publication {
-  margin-bottom: 0.5em;
-}
-
-.publication p {
-  font-size: 1em;
-  line-height: 1.5em;
-  color: #808080;
-}
-
-.project-description {
-  width: 80%;
-  float: left;
-}
-
-.research-overview {
-  width: 100%;
-  float: none;
-  line-height: 1.5em;
-}
-
-.research-overview p {
-  color: #150c21;
-}
-
-.research-intro {
-  margin-bottom: 0.75em;
-}
-
-.research-directions {
-  list-style: disc;
-  margin: 0 0 1.1em;
-  padding-left: 1.5em;
-}
-
-.research-directions li {
-  margin-bottom: 0.35em;
-}
-
-.research-directions li:last-child {
-  margin-bottom: 0;
-}
-
-.research-followup {
-  margin-bottom: 0.65em;
-}
-
-.research-followup:last-child {
-  margin-bottom: 0;
-}
-
-/**************************************************/
-/* Subtle footer at the bottom of the page. */
-
-#footer {
-  color: #a0a8b0;
+/* Soft dissolve into the page canvas so artwork feels integrated, not sliced */
+#banner::after {
+  content: "";
   position: absolute;
-  bottom: 0;
-  line-height: 2.5em;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 52%,
+    var(--bg-canvas) 100%
+  );
+  pointer-events: none;
 }
 
-/* Social media icons */
+@media (prefers-color-scheme: dark) {
+  #banner img {
+    filter: brightness(0.84) contrast(1.04);
+  }
+}
+
+/* ==========================================================================
+   Main Container
+   ========================================================================== */
+
+#main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 3.5rem;
+  min-height: calc(100vh - var(--banner-height));
+  min-height: calc(100dvh - var(--banner-height));
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Intro / Hero
+   ========================================================================== */
+
+#intro h1 {
+  font-size: clamp(2rem, 3.2vw, 2.375rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: var(--ink-primary);
+  margin-bottom: 1.15rem;
+}
+
+.intro-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  max-width: 65ch;
+  color: var(--ink-primary);
+}
+
+/* Profile identity column: portrait + social icons + institution logos */
+#intro-image {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 0.25rem;
+}
+
+.profile-frame {
+  position: relative;
+  display: block;
+  width: 12rem;
+  height: 12rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.profile-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 240ms ease;
+}
+
+.profile-hover {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .profile-frame:hover .profile-hover {
+    opacity: 1;
+  }
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+/* Social icons — flush with profile frame width */
 .social-links {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 0 0 0em 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .social-links a {
-    font-size: 2rem;
-    color: #150c21;
-    transition: all 0.3s ease;
-    border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+/* Academicons' em-box has extra padding compared to Font Awesome */
+.social-links .ai-google-scholar {
+  font-size: 1.54rem;
 }
 
 .social-links a:hover {
-    color: rgb(20, 110, 190);
-    transform: scale(1.2);
-    border: none;
+  color: var(--accent);
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  text-decoration: none;
+  transform: translateY(-1px);
 }
 
-/* Responsive sizing for mobile */
-@media screen and (max-width: 600px) {
-    .social-links {
-        gap: 15px;
-    }
-    
-    .social-links a {
-        font-size: 1.5rem;
-    }
-}
-
-
+/* Institution logos — flush row separated by hairline */
 .institution-logos {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 50px;
-    margin-top: 0px;
-    flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--separator);
 }
 
 .institution-logos a {
-    display: inline-block;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  opacity: 0.9;
+  transition: transform 180ms ease, opacity 180ms ease, border-color 180ms ease;
 }
 
 .institution-logos a:hover {
-    transform: scale(1.2);
-    opacity: 0.8;
-    border: none;
+  opacity: 1;
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  text-decoration: none;
 }
 
 .institution-logos img {
-    height: 50px;
-    width: auto;
-    max-width: 100%; /* Add this */
-    max-height: 50px; /* Add this to enforce height limit */
-    object-fit: contain;
-    transition: filter 0.1s ease;
-    display: block; /* Add this */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-/* Responsive */
-@media screen and (max-width: 600px) {
-    .institution-logos {
-        gap: 20px;
-        justify-content: center;
-    }
-    
-    .institution-logos img {
-        height: 40px;
-        max-height: 40px; /* Add this */
-    }
+/* ==========================================================================
+   Floating Apple Segmented Control (Functional Layer — Liquid Glass)
+   ========================================================================== */
+
+.segmented-bar {
+  position: sticky;
+  top: 0.85rem;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-start;
+  margin: 2rem 0 1.65rem;
+  pointer-events: none;
+}
+
+.segmented-control {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(5.5rem, 1fr));
+  padding: 3px;
+  border-radius: 999px;
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .segmented-control {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.segmented-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background-color: var(--thumb-bg);
+  box-shadow: var(--thumb-shadow);
+  transition: transform 220ms cubic-bezier(0.25, 0.9, 0.3, 1), width 220ms cubic-bezier(0.25, 0.9, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.segment {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-secondary);
+  padding: 0.44rem 1.05rem;
+  min-height: 2.15rem;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease;
+}
+
+.segment:hover {
+  color: var(--ink-primary);
+}
+
+.segment.is-checked {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Tab Panels
+   ========================================================================== */
+
+.panels {
+  flex: 1 0 auto;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.tab-panel.is-entering-right {
+  animation: panel-enter-right 240ms cubic-bezier(0.25, 0.9, 0.3, 1) both;
+}
+
+.tab-panel.is-entering-left {
+  animation: panel-enter-left 240ms cubic-bezier(0.25, 0.9, 0.3, 1) both;
+}
+
+@keyframes panel-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panel-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.section-heading {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin: 0 0 1rem;
+}
+
+/* ==========================================================================
+   News Timeline
+   ========================================================================== */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-year {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--separator);
+}
+
+.timeline-year:first-child {
+  border-top: none;
+  padding-top: 0.25rem;
+}
+
+.year-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-tertiary);
+}
+
+.year-items {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.year-items li {
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Research Overview & Publications
+   ========================================================================== */
+
+.research-overview {
+  margin-bottom: 2.25rem;
+}
+
+.research-intro {
+  margin-bottom: 0.75rem;
+  color: var(--ink-primary);
+}
+
+.research-directions {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.research-directions li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--ink-primary);
+}
+
+.research-directions li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.callout-card {
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.research-followup {
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+.research-followup strong {
+  color: var(--ink-primary);
+}
+
+.publications-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.publication-card {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--separator);
+}
+
+.publication-card:first-child {
+  border-top: none;
+  padding-top: 0.35rem;
+}
+
+.thumbnail {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--media-bg);
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.thumbnail img,
+.thumbnail video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .thumbnail img,
+  .thumbnail video {
+    filter: brightness(0.95);
+  }
+}
+
+.video-toggle {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(29, 29, 31, 0.72);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0.88;
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  transition: opacity 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.video-toggle:hover,
+.video-toggle:focus-visible {
+  opacity: 1;
+  background: rgba(29, 29, 31, 0.90);
+  transform: scale(1.06);
+}
+
+.project-description h3 {
+  font-size: 1.0625rem;
+  line-height: 1.38;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  margin-bottom: 0.4rem;
+}
+
+.project-description h3 a {
+  color: var(--ink-primary);
+}
+
+.project-description h3 a:hover {
+  color: var(--accent);
+}
+
+.pub-authors {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.pub-authors b {
+  color: var(--ink-primary);
+}
+
+.pub-venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+.venue-badge {
+  display: inline-block;
+  padding: 0.14rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-tint);
+  white-space: nowrap;
+}
+
+.venue-full {
+  font-style: italic;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pub-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  min-height: 1.85rem;
+  border-radius: 7px;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: var(--accent);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.pub-links a:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Misc — Clean hairline-separated grouped rows (matching News alignment)
+   ========================================================================== */
+
+.misc-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.misc-row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--separator);
+}
+
+.misc-row:first-child {
+  border-top: none;
+  padding-top: 0.25rem;
+}
+
+.misc-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+}
+
+.misc-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--ink-primary);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.review-item {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.review-list dt {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.review-list dd {
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+#footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--separator);
+  font-size: 0.875rem;
+  color: var(--ink-tertiary);
+}
+
+/* ==========================================================================
+   Responsive (Compact widths)
+   ========================================================================== */
+
+@media screen and (max-width: 720px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  #main {
+    padding: 1rem 1.15rem 2.75rem;
+  }
+
+  .intro-body {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  #intro-image {
+    order: -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0;
+  }
+
+  .profile-frame {
+    width: 5.75rem;
+    height: 5.75rem;
+    border-radius: 15px;
+  }
+
+  .profile-meta {
+    gap: 0.55rem;
+  }
+
+  .social-links {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  .social-links a {
+    width: 2.35rem;
+    height: 2.35rem;
+    font-size: 1.3rem;
+  }
+
+  .social-links .ai-google-scholar {
+    font-size: 1.54rem;
+  }
+
+  .institution-logos {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+  }
+
+  .institution-logos a {
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 7px;
+  }
+
+  .segmented-bar {
+    justify-content: center;
+    margin: 1.75rem 0 1.4rem;
+  }
+
+  .segmented-control {
+    width: 100%;
+    max-width: 24rem;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .segment {
+    padding: 0.55rem 0.5rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .timeline-year {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .publication-card {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .misc-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .review-item {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
